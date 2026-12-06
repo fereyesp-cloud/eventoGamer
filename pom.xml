@@ -120,11 +120,80 @@
 		</dependency>
 	</dependencies>
 
-	<build>
+		<build>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+
+			<!-- Cobertura de pruebas con JaCoCo: mínimo 60 % de líneas cubiertas -->
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.14</version>
+				<executions>
+					<!-- Activa el agente de JaCoCo antes de ejecutar las pruebas -->
+					<execution>
+						<id>prepare-agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<!-- Genera el reporte HTML después de las pruebas -->
+					<execution>
+						<id>report</id>
+						<phase>test</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+					<!-- Hace fallar el build si la cobertura baja del 60 % -->
+					<execution>
+						<id>check</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>check</goal>
+						</goals>
+						<configuration>
+							<rules>
+								<!-- Capa frontend: controladores web (Thymeleaf) -->
+								<rule>
+									<element>PACKAGE</element>
+									<includes>
+										<include>duoc.eventogamer.controller</include>
+									</includes>
+									<limits>
+										<limit>
+											<counter>LINE</counter>
+											<value>COVEREDRATIO</value>
+											<minimum>0.60</minimum>
+										</limit>
+									</limits>
+								</rule>
+								<!-- Capa backend: API, servicios, modelo, DTO, configuración y JWT -->
+								<rule>
+									<element>PACKAGE</element>
+									<includes>
+										<include>duoc.eventogamer.controller.api</include>
+										<include>duoc.eventogamer.service</include>
+										<include>duoc.eventogamer.dto</include>
+										<include>duoc.eventogamer.model</include>
+										<include>duoc.eventogamer.config</include>
+										<include>duoc.eventogamer.jwt</include>
+									</includes>
+									<limits>
+										<limit>
+											<counter>LINE</counter>
+											<value>COVEREDRATIO</value>
+											<minimum>0.60</minimum>
+										</limit>
+									</limits>
+								</rule>
+							</rules>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>
