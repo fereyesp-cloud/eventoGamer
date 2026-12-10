@@ -20,4 +20,16 @@ class BannerTest {
         banner.setActivo(false);
         assertFalse(banner.isActivo());
     }
+
+    @Test
+    @DisplayName("Banner vacío permite asignar texto y orden con setters")
+    void constructorVacioYSetters() {
+        Banner banner = new Banner();
+        banner.setTexto("Nuevo torneo disponible");
+        banner.setOrden(3);
+
+        assertEquals("Nuevo torneo disponible", banner.getTexto());
+        assertEquals(3, banner.getOrden());
+        assertTrue(banner.isActivo());
+    }
 }

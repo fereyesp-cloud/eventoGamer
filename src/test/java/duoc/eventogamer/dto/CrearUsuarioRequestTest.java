@@ -18,4 +18,21 @@ class CrearUsuarioRequestTest {
         assertEquals(Set.of("ADMIN"), req.getRoles());
         assertTrue(req.getActivo());
     }
+
+    @Test
+    @DisplayName("CrearUsuarioRequest vacío deja activo en true y permite usar setters")
+    void constructorVacioYSetters() {
+        CrearUsuarioRequest req = new CrearUsuarioRequest();
+        assertTrue(req.getActivo());
+
+        req.setUsername("nuevo_user");
+        req.setPassword("ClaveSegura2026!");
+        req.setRoles(Set.of("USER"));
+        req.setActivo(false);
+
+        assertEquals("nuevo_user", req.getUsername());
+        assertEquals("ClaveSegura2026!", req.getPassword());
+        assertEquals(Set.of("USER"), req.getRoles());
+        assertFalse(req.getActivo());
+    }
 }

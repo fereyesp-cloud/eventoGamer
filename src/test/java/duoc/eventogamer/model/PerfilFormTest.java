@@ -25,4 +25,17 @@ class PerfilFormTest {
         assertEquals(2, form.getJuegos().size());
         assertTrue(form.isNotifCorreo());
     }
+
+    @Test
+    @DisplayName("PerfilForm permite cambiar las preferencias de notificación con setters")
+    void settersDeNotificaciones() {
+        PerfilForm form = new PerfilForm();
+        form.setNotifNuevosEventos(true);
+        form.setNotifRecordatorios(true);
+        form.setNotifCorreo(true);
+
+        assertTrue(form.isNotifNuevosEventos());
+        assertTrue(form.isNotifRecordatorios());
+        assertTrue(form.isNotifCorreo());
+    }
 }

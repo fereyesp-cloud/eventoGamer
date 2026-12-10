@@ -76,4 +76,15 @@ class EventoServiceTest {
         assertEquals(3L, dto.getTotalComentarios());
         assertEquals(4L, dto.getTotalCompartidos());
     }
+
+    @Test
+    @DisplayName("listarTodos y buscar delegan en el repositorio normalizando filtros vacíos")
+    void listarTodosYBuscar() {
+        LocalDate fecha = LocalDate.of(2026, 11, 14);
+        when(eventoRepository.findAllByOrderByFechaAscHoraAsc()).thenReturn(List.of(evento));
+        when(eventoRepository.buscarAvanzado(null, null, "Torneo", null, fecha, null)).thenReturn(List.of(evento));
+
+        assertEquals(List.of(evento), eventoService.listarTodos());
+        assertEquals(List.of(evento), eventoService.buscar("  Torneo  ", fecha, "   "));
+    }
 }

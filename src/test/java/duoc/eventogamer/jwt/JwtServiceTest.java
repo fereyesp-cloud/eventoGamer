@@ -38,4 +38,15 @@ class JwtServiceTest {
         assertFalse(jwtService.esTokenExpirado(token));
         assertEquals(3600000L, jwtService.getJwtExpiration());
     }
+
+    @Test
+    @DisplayName("esTokenValido retorna false ante un token mal formado o de otro usuario")
+    void tokenInvalidoODeOtroUsuario() {
+        UserDetails gina = User.withUsername("gina").password("hash").roles("USER").build();
+        UserDetails admin = User.withUsername("admin").password("hash").roles("ADMIN").build();
+        String tokenGina = jwtService.generarToken(gina);
+
+        assertFalse(jwtService.esTokenValido("token-mal-formado", gina));
+        assertFalse(jwtService.esTokenValido(tokenGina, admin));
+    }
 }

@@ -19,4 +19,25 @@ class UsuarioAdminDTOTest {
         assertFalse(userDto.isAdministrador());
         assertEquals("admin", adminDto.getUsername());
     }
+
+    @Test
+    @DisplayName("UsuarioAdminDTO recalcula administrador al cambiar roles con setRoles")
+    void constructorVacioYSetters() {
+        UsuarioAdminDTO dto = new UsuarioAdminDTO();
+        dto.setId(3L);
+        dto.setUsername("moderador");
+        dto.setActivo(true);
+        dto.setRoles(List.of("USER", "ADMIN"));
+
+        assertEquals(3L, dto.getId());
+        assertEquals("moderador", dto.getUsername());
+        assertTrue(dto.isActivo());
+        assertTrue(dto.isAdministrador());
+
+        dto.setRoles(null);
+        assertFalse(dto.isAdministrador());
+
+        dto.setAdministrador(true);
+        assertTrue(dto.isAdministrador());
+    }
 }

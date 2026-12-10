@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
@@ -39,5 +39,16 @@ class UsuarioAdminApiControllerTest {
         assertEquals(200, controller.actualizarUsuario(2L, new ActualizarUsuarioRequest(Set.of("USER"), true, null), auth).getStatusCode().value());
         assertEquals(200, controller.cambiarEstado(2L, Map.of("activo", false), auth).getStatusCode().value());
         assertEquals(204, controller.eliminarUsuario(2L, auth).getStatusCode().value());
+    }
+
+    @Test
+    @DisplayName("cambiarEstado responde 400 cuando el cuerpo no incluye el campo activo")
+    void cambiarEstadoSinCampoActivo() {
+        UsuarioAdminService service = mock(UsuarioAdminService.class);
+        UsuarioAdminApiController controller = new UsuarioAdminApiController(service);
+        Authentication auth = mock(Authentication.class);
+
+        assertEquals(400, controller.cambiarEstado(2L, Map.of(), auth).getStatusCode().value());
+        verify(service, never()).cambiarEstado(anyLong(), anyBoolean(), any());
     }
 }
