@@ -44,4 +44,24 @@ class JwtAuthenticationFilterTest {
         assertEquals("fernando", SecurityContextHolder.getContext().getAuthentication().getName());
         verify(chain).doFilter(req, res);
     }
+
+    @Test
+    @DisplayName("doFilterInternal continúa la cadena sin autenticar cuando el token no se puede validar")
+    void continuaSinAutenticarConTokenInvalido() throws Exception {
+        JwtService jwtService = mock(JwtService.class);
+        UserDetailsService userDetailsService = mock(UserDetailsService.class);
+        JwtAuthenticationFilter filter = new JwtAuthenticationFilter(jwtService, userDetailsService);
+        when(jwtService.extraerUsername("token-roto")).thenThrow(new IllegalArgumentException("token roto"));
+
+        MockHttpServletRequest req = new MockHttpServletRequest("GET", "/api/eventos/1");
+        req.addHeader("Authorization", "Bearer token-roto");
+        MockHttpServletResponse res = new MockHttpServletResponse();
+        FilterChain chain = mock(FilterChain.class);
+
+        filter.doFilter(req, res, chain);
+
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+        verify(chain).doFilter(req, res);
+        verify(userDetailsService, never()).loadUserByUsername(any());
+    }
 }

@@ -21,4 +21,16 @@ class UsuarioTest {
         assertTrue(usuario.isActivo());
         assertTrue(usuario.getRoles().contains("ADMIN"));
     }
+
+    @Test
+    @DisplayName("Usuario vacío permite asignar username y contraseña con setters")
+    void constructorVacioYSetters() {
+        Usuario usuario = new Usuario();
+        usuario.setUsername("nuevo");
+        usuario.setPassword("hashBcrypt");
+
+        assertEquals("nuevo", usuario.getUsername());
+        assertEquals("hashBcrypt", usuario.getPassword());
+        assertTrue(usuario.isActivo());
+    }
 }

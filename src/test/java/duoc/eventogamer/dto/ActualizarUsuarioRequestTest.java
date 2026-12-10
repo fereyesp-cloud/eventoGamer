@@ -17,4 +17,17 @@ class ActualizarUsuarioRequestTest {
         assertTrue(req.getActivo());
         assertEquals("NuevaClave2026!", req.getNuevaPassword());
     }
+
+    @Test
+    @DisplayName("ActualizarUsuarioRequest permite asignar sus campos con setters")
+    void constructorVacioYSetters() {
+        ActualizarUsuarioRequest req = new ActualizarUsuarioRequest();
+        req.setRoles(Set.of("ADMIN"));
+        req.setActivo(false);
+        req.setNuevaPassword("NuevaClave2026!");
+
+        assertEquals(Set.of("ADMIN"), req.getRoles());
+        assertFalse(req.getActivo());
+        assertEquals("NuevaClave2026!", req.getNuevaPassword());
+    }
 }

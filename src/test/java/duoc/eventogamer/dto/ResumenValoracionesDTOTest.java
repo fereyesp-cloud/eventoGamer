@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ResumenValoracionesDTOTest {
 
@@ -17,5 +17,23 @@ class ResumenValoracionesDTOTest {
         assertEquals(4.5, dto.getPromedio());
         assertEquals(2L, dto.getTotalValoraciones());
         assertEquals(5, dto.getMiValoracion());
+    }
+
+    @Test
+    @DisplayName("ResumenValoracionesDTO permite asignar sus campos con setters")
+    void constructorVacioYSetters() {
+        List<ValoracionDTO> lista = List.of(new ValoracionDTO());
+        ResumenValoracionesDTO dto = new ResumenValoracionesDTO();
+        dto.setEventoId(2L);
+        dto.setPromedio(3.5);
+        dto.setTotalValoraciones(4L);
+        dto.setMiValoracion(3);
+        dto.setValoraciones(lista);
+
+        assertEquals(2L, dto.getEventoId());
+        assertEquals(3.5, dto.getPromedio());
+        assertEquals(4L, dto.getTotalValoraciones());
+        assertEquals(3, dto.getMiValoracion());
+        assertEquals(lista, dto.getValoraciones());
     }
 }

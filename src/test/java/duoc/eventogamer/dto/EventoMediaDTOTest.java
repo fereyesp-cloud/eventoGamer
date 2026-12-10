@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class EventoMediaDTOTest {
 
@@ -20,5 +20,29 @@ class EventoMediaDTOTest {
         assertEquals(TipoMedia.VIDEO, dto.getTipo());
         assertEquals("gina", dto.getUsuario());
         assertEquals("https://www.youtube-nocookie.com/embed/e_E9W2vsRbQ", dto.getEmbedUrl());
+    }
+
+    @Test
+    @DisplayName("EventoMediaDTO permite asignar todos sus campos con setters")
+    void constructorVacioYSetters() {
+        LocalDateTime fecha = LocalDateTime.of(2026, 12, 3, 9, 15);
+        EventoMediaDTO dto = new EventoMediaDTO();
+        dto.setId(4L);
+        dto.setEventoId(1L);
+        dto.setUsuario("gina");
+        dto.setTipo(TipoMedia.VIDEO);
+        dto.setUrl("https://youtu.be/abcdefghijk");
+        dto.setEmbedUrl("https://www.youtube-nocookie.com/embed/abcdefghijk");
+        dto.setTitulo("Final");
+        dto.setFechaCreacion(fecha);
+
+        assertEquals(4L, dto.getId());
+        assertEquals(1L, dto.getEventoId());
+        assertEquals("gina", dto.getUsuario());
+        assertEquals(TipoMedia.VIDEO, dto.getTipo());
+        assertEquals("https://youtu.be/abcdefghijk", dto.getUrl());
+        assertEquals("https://www.youtube-nocookie.com/embed/abcdefghijk", dto.getEmbedUrl());
+        assertEquals("Final", dto.getTitulo());
+        assertEquals(fecha, dto.getFechaCreacion());
     }
 }

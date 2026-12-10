@@ -19,4 +19,35 @@ class EventoResumenDTOTest {
         assertEquals("Online", dto.getModalidad());
         assertTrue(dto.isPopular());
     }
+
+    @Test
+    @DisplayName("EventoResumenDTO permite asignar todos sus campos con setters")
+    void constructorVacioYSetters() {
+        LocalDate fecha = LocalDate.of(2026, 12, 15);
+        LocalTime hora = LocalTime.of(19, 30);
+        EventoResumenDTO dto = new EventoResumenDTO();
+        dto.setId(8L);
+        dto.setNombre("Copa CS2");
+        dto.setVideojuego("Counter-Strike 2");
+        dto.setCategoria("Torneo");
+        dto.setPais("Chile");
+        dto.setCiudad("Concepción");
+        dto.setModalidad("Presencial");
+        dto.setFecha(fecha);
+        dto.setHora(hora);
+        dto.setFotoPrincipal("/img/cs2.jpg");
+        dto.setPopular(true);
+
+        assertEquals(8L, dto.getId());
+        assertEquals("Copa CS2", dto.getNombre());
+        assertEquals("Counter-Strike 2", dto.getVideojuego());
+        assertEquals("Torneo", dto.getCategoria());
+        assertEquals("Chile", dto.getPais());
+        assertEquals("Concepción", dto.getCiudad());
+        assertEquals("Presencial", dto.getModalidad());
+        assertEquals(fecha, dto.getFecha());
+        assertEquals(hora, dto.getHora());
+        assertEquals("/img/cs2.jpg", dto.getFotoPrincipal());
+        assertTrue(dto.isPopular());
+    }
 }
